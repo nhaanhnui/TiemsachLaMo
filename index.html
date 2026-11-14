@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiệm sách Lá Mơ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Literata:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <style>
+    :root { --ink:#405528; --muted:#758062; --paper:#fcf4e3; --accent:#ffae00; --line:#e7d8b9; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--paper); font-family:"Be Vietnam Pro",sans-serif; }
+    button,select { font:inherit; } button { cursor:pointer; }
+    .topbar { display:flex; align-items:center; gap:14px; min-height:88px; padding:12px 18px; color:#fff; background:var(--ink); }
+    .shop-logo { display:grid; flex:0 0 64px; width:64px; height:64px; place-items:center; overflow:visible; color:var(--ink); background:transparent; font-size:22px; font-weight:800; }
+    .shop-logo img { width:100%; height:100%; object-fit:contain; }
+    .shop-name { margin:0; font-family:"Lora",serif; font-size:clamp(22px,6vw,29px); font-weight:600; line-height:1.2; } .shop-subtitle { margin:3px 0 0; color:#fcf4e3; font-family:"Lora",serif; font-size:14px; font-style:italic; font-weight:400; line-height:1.15; }
+    main { max-width:1160px; padding:18px 16px 60px; margin:auto; }
+    .tabs { display:flex; gap:9px; overflow-x:auto; padding:2px 0 14px; scrollbar-width:none; } .tabs::-webkit-scrollbar{display:none}
+    .tab { white-space:nowrap; border:1px solid var(--line); color:var(--ink); background:white; border-radius:999px; padding:9px 15px; font-family:"Be Vietnam Pro",sans-serif; font-size:14px; }
+    .tab.active { color:var(--ink); border-color:var(--accent); background:var(--accent); }
+    .toolbar { display:flex; gap:10px; justify-content:space-between; margin:8px 0 23px; } select { max-width:48%; flex:1; padding:11px 9px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:#fff; font-family:"Be Vietnam Pro",sans-serif; font-size:13px; }
+    .status { margin:5px 0 18px; color:var(--muted); font-family:"Inter",sans-serif; font-size:13px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { overflow:hidden; text-align:left; border:1px solid var(--line); border-radius:16px; padding:0; background:white; transition:transform .2s, box-shadow .2s; } .card:hover { transform:translateY(-3px); box-shadow:0 10px 25px #4b322315; }
+    .cover { display:block; aspect-ratio:1; width:100%; object-fit:cover; background:#eee4d1; } .card-body { padding:12px; } .brand { color:#8c6500; font-family:"Be Vietnam Pro",sans-serif; font-size:11px; font-weight:700; } .name { display:-webkit-box; min-height:45px; margin:6px 0 10px; font-family:"Literata",serif; font-size:15px; font-weight:600; line-height:1.48; overflow:hidden; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .price { color:var(--accent); font-family:"Be Vietnam Pro",sans-serif; font-size:15px; font-weight:600; } .age { float:right; color:var(--muted); font-family:"Be Vietnam Pro",sans-serif; font-size:11px; font-weight:500; }
+    .empty { grid-column:1/-1; padding:32px; border:1px dashed var(--line); border-radius:14px; text-align:center; color:var(--muted); font-family:"Inter",sans-serif; }
+    .site-footer { margin-top:20px; padding:38px 20px; color:#fcf4e3; background:var(--ink); text-align:center; }
+    .footer-kicker { margin:0 0 5px; color:var(--accent); font-family:"Be Vietnam Pro",sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+    .site-footer h2 { margin:0; font-family:"Lora",serif; font-size:26px; font-weight:600; }
+    .footer-intro { max-width:390px; margin:10px auto 20px; font-family:"Noto Sans",sans-serif; font-size:14px; line-height:1.65; }
+    .zalo-contact { display:flex; justify-content:flex-start; max-width:390px; margin:0 auto; text-align:left; }
+    .zalo-link { color:#fcf4e3dd; font-family:"Noto Sans",sans-serif; font-size:13px; font-weight:400; text-decoration:none; }
+    .zalo-link:hover { color:#fcf4e3; } .zalo-link strong { color:var(--accent); font-family:"Be Vietnam Pro",sans-serif; font-size:13px; } .zalo-link span { font-family:"Noto Sans",sans-serif; font-size:13px; font-weight:400; text-decoration:underline; text-underline-offset:3px; }
+    .shop-address { max-width:390px; margin:10px auto 0; color:#fcf4e3dd; font-family:"Noto Sans",sans-serif; font-size:13px; line-height:1.6; text-align:left; }
+    .shop-address strong { color:var(--accent); font-family:"Be Vietnam Pro",sans-serif; font-size:13px; }
+    .footer-note { margin:22px 0 0; color:#fcf4e399; font-family:"Inter",sans-serif; font-size:11px; }
+    .modal { display:none; position:fixed; z-index:10; inset:0; padding:18px; overflow:hidden; background:#172030a8; } .modal.show { display:flex; align-items:center; justify-content:center; }
+    .dialog { position:relative; width:min(860px,100%); height:min(88dvh,720px); overflow:hidden; border-radius:20px; background:#fff; box-shadow:0 20px 60px #0005; } .modal-grid { display:grid; height:100%; grid-template-columns:1fr; grid-template-rows:minmax(210px,42%) minmax(0,1fr); }
+    .gallery { position:relative; min-height:0; background:#f6efe9; } .gallery img { display:block; width:100%; height:100%; object-fit:contain; touch-action:pan-y; cursor:zoom-in; } .arrow { position:absolute; top:50%; width:38px; height:38px; border:0; border-radius:50%; color:var(--ink); background:#ffffffdf; transform:translateY(-50%); font-size:25px; } .prev{left:12px}.next{right:12px}
+    .dots { position:absolute; bottom:11px; left:0; right:0; display:flex; justify-content:center; gap:6px; }.dot { width:7px; height:7px; padding:0; border:0; border-radius:50%; background:#fff8; }.dot.active{background:#fff; transform:scale(1.25)}
+    .zoom-open { position:absolute; z-index:1; right:12px; bottom:11px; display:grid; width:38px; height:38px; place-items:center; border:0; border-radius:50%; color:var(--ink); background:#ffffffdf; font-size:21px; }
+    .detail { display:flex; flex-direction:column; min-height:0; padding:22px; overflow:hidden; }.close { position:absolute; z-index:2; top:10px; right:10px; width:36px; height:36px; border:0; border-radius:50%; background:#fff; font-size:22px; }.detail h2 { margin:7px 0 10px; font-family:"Literata",serif; font-size:23px; line-height:1.3; }.detail p { flex:1; min-height:0; margin:15px 0 0; overflow-y:auto; color:var(--muted); font-family:"Noto Sans",sans-serif; line-height:1.7; font-size:14px; white-space:pre-line; }.modal-price { color:var(--accent); font-family:"Be Vietnam Pro",sans-serif; font-size:21px; font-weight:600; }
+    .lightbox { display:none; position:fixed; z-index:30; inset:0; width:100vw; height:100dvh; background:#111b; } .lightbox.show { display:block; } .lightbox-stage { display:grid; box-sizing:border-box; width:100%; height:100dvh; padding:max(72px,calc(env(safe-area-inset-top) + 56px)) 18px max(52px,calc(env(safe-area-inset-bottom) + 36px)); place-items:center; overflow:hidden; touch-action:none; } .lightbox-stage img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; transform:translate3d(var(--image-x,0),var(--image-y,0),0) scale(var(--image-scale,1)); transform-origin:center; user-select:none; will-change:transform; -webkit-user-drag:none; } .lightbox-close { position:absolute; z-index:2; top:max(16px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right)); width:42px; height:42px; border:0; border-radius:50%; color:#fff; background:#0009; font-size:27px; } .lightbox-arrow { position:absolute; z-index:2; top:50%; width:44px; height:44px; border:0; border-radius:50%; color:#fff; background:#0009; transform:translateY(-50%); font-size:30px; } .lightbox-prev{left:max(12px,env(safe-area-inset-left))}.lightbox-next{right:max(12px,env(safe-area-inset-right))} body.no-scroll { overflow:hidden; }
+    @media (orientation:landscape) { .lightbox-stage { padding:max(16px,env(safe-area-inset-top)) max(16px,calc(env(safe-area-inset-right) + 8px)) max(16px,env(safe-area-inset-bottom)) max(16px,calc(env(safe-area-inset-left) + 8px)); } .lightbox-close { top:max(10px,env(safe-area-inset-top)); right:max(10px,env(safe-area-inset-right)); } }
+    @media (min-width:600px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; } .toolbar { justify-content:flex-end; } select { flex:0 1 220px; } }
+    @media (min-width:800px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .modal-grid { grid-template-columns:1fr 1fr; grid-template-rows:1fr; } .detail { padding:38px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <!-- Thay chữ G bằng ảnh logo: <img src="LINK_ANH_LOGO" alt="Tên shop"> -->
+    <div class="shop-logo">
+  <img src="https://drive.google.com/thumbnail?id=19yZV6hPNXmi45mD0UgLpSA45SN1jkW7g&sz=w300" alt="Lá Mơ">
+</div>
+    <div><h1 class="shop-name">Tiệm sách Lá Mơ</h1><p class="shop-subtitle">Chọn lọc những cuốn sách, học liệu hay nhất cho bé</p></div>
+  </header>
+  <main>
+    <nav class="tabs" id="tabs" aria-label="Lọc theo hãng sách"></nav>
+    <section class="toolbar"><select id="ageFilter" aria-label="Lọc độ tuổi"><option value="all">Mọi độ tuổi</option></select><select id="sortFilter" aria-label="Sắp xếp giá"><option value="default">Sắp xếp mặc định</option><option value="low-high">Giá: thấp đến cao</option><option value="high-low">Giá: cao đến thấp</option></select></section>
+    <p class="status" id="status">Đang tải sách…</p><section class="grid" id="grid"></section>
+  </main>
+  <footer class="site-footer" id="lien-he">
+    <p class="footer-kicker">Liên hệ</p>
+    <h2>Tiệm sách Lá Mơ</h2>
+    <p class="footer-intro">Nhắn cho tiệm để được tư vấn chọn sách và học liệu phù hợp cho bé nhé.</p>
+    <div class="zalo-contact">
+      <a class="zalo-link" href="https://zalo.me/0837776897" target="_blank" rel="noopener noreferrer"><strong>Zalo:</strong> <span>0837 776 897</span></a>
+    </div>
+    <p class="shop-address"><strong>Địa chỉ:</strong> Tòa Vinaconex 3, đường Cương Kiên, phường Đại Mỗ, Hà Nội</p>
+    <p class="footer-note">Cảm ơn bạn đã ghé thăm Lá Mơ.</p>
+  </footer>
+  <div class="modal" id="modal" aria-hidden="true"><article class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="close" aria-label="Đóng">×</button><div class="modal-grid"><div class="gallery"><img id="mainImage" alt=""><button class="arrow prev" id="prev" aria-label="Ảnh trước">‹</button><button class="arrow next" id="next" aria-label="Ảnh sau">›</button><button class="zoom-open" id="zoomOpen" aria-label="Xem ảnh lớn">⌕</button><div class="dots" id="dots"></div></div><div class="detail"><span class="brand" id="modalBrand"></span><h2 id="modalTitle"></h2><div class="modal-price" id="modalPrice"></div><p id="modalDescription"></p></div></div></article></div>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">×</button><button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Ảnh trước">‹</button><div class="lightbox-stage" id="lightboxStage"><img id="lightboxImage" alt=""></div><button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Ảnh sau">›</button></div>
+  <script>
+    // DÁN link CSV Google Sheets đã "Publish to web" vào giữa dấu nháy bên dưới.
+    const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSWPuJtMPdvfvupMDJXxfmJUyuj3Xe-q_V9uHzivHXZSQFQE67ZJliFM4h2_6b3GW5iDE7IHMTkQtQF/pub?gid=1355839606&single=true&output=csv";
+    const demoBooks = [
+      {id:"1",brand:"Kim Đồng",name:"Ehon – Bé học cảm xúc",price:"59000",age:"0–3",status:"hiện",cover:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=700&q=80",images:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=900&q=80|https://images.unsplash.com/photo-1511108690759-009324a90311?auto=format&fit=crop&w=900&q=80",description:"Một câu chuyện ấm áp giúp bé gọi tên và thể hiện cảm xúc của mình."},
+      {id:"2",brand:"Đinh Tị",name:"Bách khoa toàn thư cho bé",price:"125000",age:"4–6",status:"hiện",cover:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=80",images:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80",description:"Kiến thức đầu đời được trình bày sinh động, dễ hiểu."},
+      {id:"3",brand:"Nhã Nam",name:"Những cuộc phiêu lưu nhỏ",price:"89000",age:"7–9",status:"hiện",cover:"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=700&q=80",images:"https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80",description:"Tập truyện khơi gợi trí tưởng tượng và niềm yêu thích đọc sách."},
+      {id:"4",brand:"Kim Đồng",name:"Khoa học quanh ta",price:"99000",age:"7–9",status:"hiện",cover:"https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=700&q=80",images:"https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=80",description:"Cùng bé quan sát, đặt câu hỏi và khám phá thế giới mỗi ngày."}
+    ];
+    let books=[], activeBrand="all", activeBook=null, activeImage=0;
+    const $=s=>document.querySelector(s); const money=n=>new Intl.NumberFormat("vi-VN").format(Number(n)||0)+" đ";
+    const priceOf=v=>Number(String(v??"").replace(/[^0-9]/g,""))||0;
+    // Google Drive thường cho link "file/d/.../view"; đổi sang link ảnh dùng được trên web.
+    function imageUrl(value){ const url=String(value??"").trim(); const id=url.match(/drive\.google\.com\/file\/d\/([^/?]+)/)?.[1]||url.match(/[?&]id=([^&]+)/)?.[1]; return id?`https://drive.google.com/thumbnail?id=${id}&sz=w1200`:url; }
+    function normalize(row,i){ const status=String(row.status??"hiện").trim().toLowerCase(), cover=imageUrl(row.cover), images=String(row.images??row.cover??"").split("|").map(imageUrl).filter(Boolean).join("|"); return { id:row.id||i+1, brand:row.brand?.trim()||"Khác", name:row.name?.trim()||"Chưa có tên", price:priceOf(row.price), age:row.age?.trim()||"Chưa phân loại", isVisible:!["ẩn","an","hide","hidden","0","false"].includes(status), cover, images, description:row.description?.trim()||"Chưa có mô tả." }; }
+    function setBooks(rows,usingDemo=false){ books=rows.map(normalize).filter(book=>book.isVisible); $("#status").textContent=usingDemo?"Đây là dữ liệu mẫu — hãy kết nối Google Sheets ở bước 3.":`Có ${books.length} quyển sách`; renderTabs(); renderAgeOptions(); render(); }
+    function renderTabs(){ const brands=[...new Set(books.map(b=>b.brand))]; $("#tabs").innerHTML=["<button class=\"tab active\" data-brand=\"all\">Tất cả</button>",...brands.map(x=>`<button class="tab" data-brand="${escapeHtml(x)}">${escapeHtml(x)}</button>`)].join(""); document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeBrand=b.dataset.brand; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()}); }
+    function renderAgeOptions(){ const ages=[...new Set(books.map(b=>b.age))]; $("#ageFilter").innerHTML="<option value=\"all\">Mọi độ tuổi</option>"+ages.map(a=>`<option value="${escapeHtml(a)}">${escapeHtml(a)} tuổi</option>`).join(""); }
+    function filtered(){ const age=$("#ageFilter").value, sort=$("#sortFilter").value; let list=books.filter(b=>(activeBrand==="all"||b.brand===activeBrand)&&(age==="all"||b.age===age)); if(sort==="low-high")list.sort((a,b)=>a.price-b.price);if(sort==="high-low")list.sort((a,b)=>b.price-a.price);return list; }
+    function render(){ const list=filtered(); $("#status").textContent=`Hiển thị ${list.length} quyển sách`; $("#grid").innerHTML=list.length?list.map(b=>`<button class="card" data-id="${b.id}"><img class="cover" src="${escapeHtml(b.cover)}" alt="Bìa ${escapeHtml(b.name)}" loading="lazy"><div class="card-body"><div class="brand">${escapeHtml(b.brand)} <span class="age">${escapeHtml(b.age)} tuổi</span></div><div class="name">${escapeHtml(b.name)}</div><div class="price">${money(b.price)}</div></div></button>`).join(""):'<div class="empty">Không có sách phù hợp với bộ lọc này.</div>'; document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openBook(books.find(b=>String(b.id)===c.dataset.id))); }
+    const escapeHtml=s=>String(s).replace(/[&<>'\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]));
+    function openBook(book){ activeBook=book; activeImage=0; $("#modalBrand").textContent=book.brand; $("#modalTitle").textContent=book.name; $("#modalPrice").textContent=money(book.price); $("#modalDescription").textContent=book.description; $("#modal").classList.add("show"); $("#modal").setAttribute("aria-hidden","false"); renderImage(); }
+    function imageList(){return activeBook.images.split("|").map(x=>x.trim()).filter(Boolean)}
+    function renderImage(){const imgs=imageList();activeImage=(activeImage+imgs.length)%imgs.length;$("#mainImage").src=imgs[activeImage];$("#mainImage").alt=activeBook.name;$("#dots").innerHTML=imgs.map((_,i)=>`<button class="dot ${i===activeImage?'active':''}" data-image="${i}" aria-label="Ảnh ${i+1}"></button>`).join("");document.querySelectorAll(".dot").forEach(x=>x.onclick=()=>{activeImage=Number(x.dataset.image);renderImage()});}
+    let viewerScale=1, viewerX=0, viewerY=0, viewerFrame=0, popupTouchStart=null, popupWasSwiped=false, viewerTouchStart=null, viewerLastTouch=null, viewerPinchStart=null, lastViewerTap=0;
+    function applyViewerTransform(immediate=false){ const update=()=>{ const image=$("#lightboxImage"); image.style.setProperty("--image-scale",viewerScale); image.style.setProperty("--image-x",`${viewerX}px`); image.style.setProperty("--image-y",`${viewerY}px`); viewerFrame=0; }; if(immediate){ if(viewerFrame)cancelAnimationFrame(viewerFrame); viewerFrame=0; update(); return; } if(!viewerFrame)viewerFrame=requestAnimationFrame(update); }
+    function resetViewerZoom(){ viewerScale=1; viewerX=0; viewerY=0; applyViewerTransform(true); }
+    function fitLightboxToViewport(){ if(!$("#lightbox").classList.contains("show"))return; const viewport=window.visualViewport; const width=Math.round(viewport?.width||window.innerWidth); const height=Math.round(viewport?.height||window.innerHeight); const stage=$("#lightboxStage"); stage.style.width=`${width}px`; stage.style.height=`${height}px`; }
+    function renderLightbox(){ const imgs=imageList(); activeImage=(activeImage+imgs.length)%imgs.length; $("#lightboxImage").src=imgs[activeImage]; $("#lightboxImage").alt=activeBook.name; resetViewerZoom(); }
+    function openLightbox(){ if(!activeBook)return; resetViewerZoom(); $("#lightbox").classList.add("show"); $("#lightbox").setAttribute("aria-hidden","false"); document.body.classList.add("no-scroll"); fitLightboxToViewport(); renderLightbox(); }
+    function closeLightbox(){ $("#lightbox").classList.remove("show"); $("#lightbox").setAttribute("aria-hidden","true"); document.body.classList.remove("no-scroll"); resetViewerZoom(); }
+    function changeLightboxImage(step){ activeImage+=step; renderImage(); renderLightbox(); }
+    function close(){ closeLightbox(); $("#modal").classList.remove("show"); $("#modal").setAttribute("aria-hidden","true"); }
+    const mainImage=$("#mainImage"), viewerStage=$("#lightboxStage");
+    mainImage.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse") { popupTouchStart=e.clientX; popupWasSwiped=false; } });
+    mainImage.addEventListener("pointerup",e=>{ if(popupTouchStart===null)return; const moved=e.clientX-popupTouchStart; popupTouchStart=null; if(Math.abs(moved)>45){ popupWasSwiped=true; activeImage+=moved<0?1:-1; renderImage(); setTimeout(()=>popupWasSwiped=false,80); } });
+    mainImage.addEventListener("click",()=>{ if(!popupWasSwiped)openLightbox(); });
+    $("#zoomOpen").onclick=openLightbox;
+    viewerStage.addEventListener("touchstart",e=>{ const touches=e.touches; if(touches.length===1){ const now=Date.now(); if(now-lastViewerTap<280){ viewerScale=viewerScale>1?1:2.5; viewerX=0; viewerY=0; applyViewerTransform(); viewerTouchStart=null; } else { viewerTouchStart={x:touches[0].clientX,y:touches[0].clientY}; viewerLastTouch={...viewerTouchStart}; } lastViewerTap=now; } if(touches.length===2){ const [a,b]=touches; viewerPinchStart={distance:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),scale:viewerScale}; } },{passive:false});
+    viewerStage.addEventListener("touchmove",e=>{ const touches=e.touches; if(touches.length===2&&viewerPinchStart){ e.preventDefault(); const [a,b]=touches; const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); viewerScale=Math.min(4,Math.max(1,viewerPinchStart.scale*distance/viewerPinchStart.distance)); applyViewerTransform(); } else if(touches.length===1&&viewerScale>1&&viewerLastTouch){ e.preventDefault(); viewerX+=touches[0].clientX-viewerLastTouch.x; viewerY+=touches[0].clientY-viewerLastTouch.y; viewerLastTouch={x:touches[0].clientX,y:touches[0].clientY}; applyViewerTransform(); } },{passive:false});
+    viewerStage.addEventListener("touchend",e=>{ if(e.touches.length<2)viewerPinchStart=null; if(e.touches.length===0&&viewerScale===1&&viewerTouchStart){ const changed=e.changedTouches[0]; const moved=changed.clientX-viewerTouchStart.x; if(Math.abs(moved)>45)changeLightboxImage(moved<0?1:-1); viewerTouchStart=null; } });
+    viewerStage.addEventListener("dblclick",e=>{ e.preventDefault(); viewerScale=viewerScale>1?1:2.5; viewerX=0; viewerY=0; applyViewerTransform(); });
+    $("#lightboxPrev").onclick=()=>changeLightboxImage(-1); $("#lightboxNext").onclick=()=>changeLightboxImage(1); $("#lightboxClose").onclick=closeLightbox;
+    window.addEventListener("resize",fitLightboxToViewport); window.visualViewport?.addEventListener("resize",fitLightboxToViewport);
+    $("#ageFilter").onchange=render; $("#sortFilter").onchange=render; $("#prev").onclick=()=>{activeImage--;renderImage()}; $("#next").onclick=()=>{activeImage++;renderImage()}; $("#close").onclick=close; $("#modal").onclick=e=>{if(e.target===$("#modal"))close()}; document.onkeydown=e=>{if($("#lightbox").classList.contains("show")){if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")changeLightboxImage(-1);if(e.key==="ArrowRight")changeLightboxImage(1);return;}if(e.key==="Escape")close()};
+    if(SHEET_URL){ const freshUrl=SHEET_URL+(SHEET_URL.includes("?")?"&":"?")+"t="+Date.now(); Papa.parse(freshUrl,{download:true,header:true,skipEmptyLines:true,complete:r=>setBooks(r.data),error:()=>setBooks(demoBooks,true)}); } else setBooks(demoBooks,true);
+  </script>
+</body>
+</html>
